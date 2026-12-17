@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#07171b">
   <link rel="icon" href="./mark.svg">
   <title>Veldt — Битва в долине</title>
-  <script type="module" crossorigin src="./assets/index-B2u6QoQ7.js"></script>
+  <script type="module" crossorigin src="./assets/index-D4o5KuhM.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/phaser-Du-C1W1R.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-HCTLW9Iz.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DdO_0e88.css">
 </head>
 <body>
   <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -123,8 +123,8 @@
       <p id="initiative-message" aria-live="polite"></p>
       <div id="initiative-actions">
         <button class="primary" id="roll-initiative">Бросить кости</button>
-        <button class="primary" id="go-first" hidden><svg><use href="#sword"/></svg>Первым · 46 ⚡</button>
-        <button class="primary" id="go-second" hidden><svg><use href="#shield"/></svg>Вторым · 48 ⚡</button>
+        <button class="primary" id="go-first" hidden><svg><use href="#sword"/></svg><span>Первым · <span id="first-budget"></span> ⚡</span></button>
+        <button class="primary" id="go-second" hidden><svg><use href="#shield"/></svg><span>Вторым · <span id="second-budget"></span> ⚡</span></button>
         <button class="primary" id="to-recruitment" hidden>К найму отряда</button>
       </div>
     </section>
@@ -163,6 +163,7 @@
           <div id="traits"></div>
         </div>
       </div>
+      <div id="keywords" aria-label="Пояснения к свойствам"></div>
     </section>
     <section id="actions" hidden aria-label="Действия существа">
       <button id="cast"><svg><use href="#ability"/></svg><strong></strong><small></small></button>
