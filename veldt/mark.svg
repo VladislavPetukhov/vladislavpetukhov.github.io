@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset=".6" stop-color="#ecc579"/><stop offset="1" stop-color="#aa783d"/></linearGradient>
+    <path id="antler" d="M40 75 24 41Q5 31 6 10L13 25 20 30 15 12 16 2Q20 21 29 27L26 8 31 18 35 34 22 31 31 39 40 65Z"/>
+  </defs>
+  <g fill="url(#gold)"><use href="#antler"/><use href="#antler" transform="translate(80) scale(-1 1)"/><path d="M40 13 47 35 40 51 33 35Z"/><path d="M16 40 26 46 33 61 21 53ZM64 40 54 46 47 61 59 53Z"/></g>
+  <path fill="#0b6c62" d="m40 24 3 11-3 9-3-9Z"/>
+</svg>

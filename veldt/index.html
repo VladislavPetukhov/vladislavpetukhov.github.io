@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07171b">
+  <link rel="icon" href="./mark.svg">
+  <title>Veldt — Битва в долине</title>
+  <script type="module" crossorigin src="./assets/index-B2u6QoQ7.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/phaser-Du-C1W1R.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-HCTLW9Iz.css">
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="help" viewBox="0 0 24 24"><path d="M7.6 8a4.4 4.4 0 1 1 7.1 3.5Q12 13 12 15m0 4v.5"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="sword" viewBox="0 0 24 24"><path d="M7 14 17 3l5-1-1 5-11 10M4 12l8 8m-4-4-5 5m-1-1 2 2M9 15l10-10"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M3 5q5 0 9-3 4 3 9 3v6q0 6-9 11-9-5-9-11Z"/><path d="m12 6 3 5-3 6-3-6Z" fill="currentColor"/></symbol>
+      <symbol id="fate" viewBox="0 0 24 24"><path d="M12 1 22 7v10l-10 6-10-6V7Z"/><path d="M12 4 5 15h14ZM5 15l7 5 7-5M12 4v16" stroke-width="1.15"/></symbol>
+      <symbol id="life" viewBox="0 0 24 24"><path d="M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="step" viewBox="0 0 24 24"><path d="m2 22 14-14M5 19c-1-8 4-15 17-17l-1 6-5 2 4 1-1 3-6 1 2 2Q11 20 5 19Z"/></symbol>
+      <symbol id="ability" viewBox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"/><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2Z" fill="currentColor"/></symbol>
+      <symbol id="charge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6l2 2m10.8 10.8 2 2m0-14.8-2 2M6.6 17.4l-2 2"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7m-6-4 3-3-3-3-3 3Z"/></symbol>
+      <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></symbol>
+      <symbol id="horns" viewBox="0 0 80 80"><path fill="currentColor" stroke="none" d="M10 3Q-2 28 21 40L13 37 18 50 28 58 32 70 40 76 48 70 52 58 62 50 67 37 59 40Q82 28 70 3 70 20 53 25L61 7 43 23 40 11 37 23 19 7 27 25Q10 20 10 3ZM22 38 37 44 36 51 28 48ZM58 38 43 44 44 51 52 48ZM40 51 44 61 40 68 36 61Z" fill-rule="evenodd"/></symbol>
+    </defs>
+  </svg>
+  <div id="mist"></div>
+  <div id="motes"></div>
+  <main id="stage" data-phase="library">
+    <div class="brand"><img src="./mark.svg" alt="">VELDT</div>
+    <div id="status" aria-live="polite">
+      <span id="round"></span><strong id="turn"></strong>
+    </div>
+    <nav>
+      <button id="audio" title="Звук" aria-label="Звук"><svg><use href="#sound"/></svg></button>
+      <button id="rules" title="Как играть" aria-label="Как играть"><svg><use href="#help"/></svg></button>
+      <button id="restart" title="Начать заново" aria-label="Начать заново"><svg><use href="#reset"/></svg></button>
+      <button id="screen" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+    </nav>
+    <section id="library" aria-label="Выбор колоды">
+      <div class="legend">Подготовка к битве</div>
+      <header>
+        <button id="switch-decks">Мои колоды</button>
+        <h1>Выберите колоду</h1>
+        <button id="open-editor"><svg><use href="#book"/></svg>Редактор колод</button>
+      </header>
+      <div id="ready-decks">
+        <div id="starters"></div>
+      </div>
+      <div id="personal-decks" hidden>
+        <div class="legend">Мои колоды</div>
+        <p id="collection-message" role="status"></p>
+        <div id="saved-decks"></div>
+      </div>
+    </section>
+    <section id="editor" aria-label="Редактор колод">
+      <header>
+        <button id="leave-editor">← К колодам</button>
+        <h1>Редактор колод</h1>
+        <select id="copy-deck" aria-label="Скопировать готовую колоду">
+          <option value="">Скопировать колоду…</option>
+        </select>
+      </header>
+      <form id="filters" role="search">
+        <input type="search" id="card-search" placeholder="Карта или умение" aria-label="Карта или умение">
+        <select id="card-type" aria-label="Тип карты">
+          <option value="">Все карты</option>
+          <option value="creature">Существа</option>
+          <option value="landscape">Ландшафты</option>
+        </select>
+        <select id="card-faction" aria-label="Фракция"><option value="">Все фракции</option></select>
+        <select id="card-cost" aria-label="Стоимость"><option value="">Стоимость</option></select>
+        <select id="card-rank" aria-label="Ранг">
+          <option value="">Все ранги</option>
+          <option value="regular">Рядовой</option>
+          <option value="leader">Лидер</option>
+        </select>
+        <select id="card-property" aria-label="Свойство"><option value="">Все свойства</option></select>
+        <button type="button" id="clear-filters">Сбросить</button>
+      </form>
+      <div id="catalog-panel">
+        <h2>Каталог <span id="found" role="status"></span></h2>
+        <div id="catalog"></div>
+      </div>
+      <div id="draft">
+        <input id="deck-name" maxlength="40" aria-label="Название колоды" placeholder="Название колоды" autocomplete="off">
+        <h2>В колоде <span id="deck-count"></span></h2>
+        <div id="deck-totals"></div>
+        <div id="deck-list"></div>
+        <div id="deck-message" role="status"></div>
+        <button class="primary" id="save-deck">Сохранить колоду</button>
+      </div>
+      <div id="card-info">
+        <strong></strong>
+        <div></div>
+        <small></small>
+      </div>
+    </section>
+    <section id="initiative" aria-label="Право первого удара">
+      <div class="legend">Подготовка к битве</div>
+      <h1>Право первого удара</h1>
+      <div class="contest">
+        <div class="champion">
+          <div class="champion-art"></div>
+          <small>Бирюзовые карты</small><h2>Вы</h2>
+          <div class="die"><canvas id="forest-die" width="512" height="344"></canvas></div>
+        </div>
+        <strong id="versus">VS</strong>
+        <div class="champion enemy">
+          <div class="champion-art"></div>
+          <small>Красные карты</small><h2>Противник</h2>
+          <div class="die"><canvas id="ash-die" width="512" height="344"></canvas></div>
+        </div>
+      </div>
+      <p id="initiative-message" aria-live="polite"></p>
+      <div id="initiative-actions">
+        <button class="primary" id="roll-initiative">Бросить кости</button>
+        <button class="primary" id="go-first" hidden><svg><use href="#sword"/></svg>Первым · 46 ⚡</button>
+        <button class="primary" id="go-second" hidden><svg><use href="#shield"/></svg>Вторым · 48 ⚡</button>
+        <button class="primary" id="to-recruitment" hidden>К найму отряда</button>
+      </div>
+    </section>
+    <section id="details" aria-label="Описание карты">
+      <div id="card">
+        <div id="portrait"></div>
+        <div class="glimmer"></div>
+        <div id="filigree">
+          <svg viewBox="0 0 300 502">
+            <defs>
+              <linearGradient id="metal" x2="0" y2="1">
+                <stop stop-color="#ffe0a2"/><stop offset=".18" stop-color="#b18a53"/><stop offset=".47" stop-color="#ffe8aa"/><stop offset=".72" stop-color="#977042"/><stop offset="1" stop-color="#edca8a"/>
+              </linearGradient>
+              <g id="gild">
+                <path d="M26 9H9V53L16 25 51 9H26ZM11 12l9 1-8 9ZM12 38Q23 14 75 13L55 17Q20 18 12 60Z"/>
+                <path d="M25 29 35 21 26 23 19 33Z"/>
+                <path d="M95 8 120 12 139 7 117 8ZM125 17 144 9 131 24Z"/>
+              </g>
+            </defs>
+            <g fill="none" stroke="url(#metal)"><path stroke-width="2" d="M6 6H294V496H6Z"/><path opacity=".65" d="M11 33 35 11H265L289 33V469L265 491H35L11 469Z"/></g>
+            <g fill="url(#metal)" fill-rule="evenodd"><use href="#gild"/><use href="#gild" transform="translate(300) scale(-1 1)"/><use href="#gild" transform="translate(0 502) scale(1 -1)"/><use href="#gild" transform="translate(300 502) scale(-1)"/></g>
+            <path d="M150-9 165 7 150 27 135 7ZM150 486l9 9-9 9-9-9Z" fill="#102822" stroke="#f2cd86" stroke-width="2"/><path d="M150-3 159 7 150 20 141 7Z" fill="currentColor"/><path d="M150-3 150 20 141 7Z" fill="#fff" opacity=".45"/>
+          </svg>
+        </div>
+        <div id="bio">
+          <h1 id="hero"></h1>
+          <div class="legend" id="faction"></div>
+          <div class="values">
+            <div><svg><use href="#sword"/></svg><b id="power"></b><small>Урон</small></div>
+            <div><svg><use href="#life"/></svg><b id="health"></b><small>Здоровье</small></div>
+            <div><svg><use href="#step"/></svg><b id="speed"></b><small>Движение</small></div>
+          </div>
+          <div class="flourish"><i></i></div>
+          <h2 id="skill"></h2>
+          <div id="description"></div>
+          <div id="traits"></div>
+        </div>
+      </div>
+    </section>
+    <section id="actions" hidden aria-label="Действия существа">
+      <button id="cast"><svg><use href="#ability"/></svg><strong></strong><small></small></button>
+      <button id="concentrate"><svg><use href="#charge"/></svg><strong>Концентрация</strong><small></small></button>
+      <button id="react"><svg><use href="#ability"/></svg><strong></strong><small></small></button>
+    </section>
+    <div id="arena" role="application" aria-label="Поле боя, пять столбцов и шесть рядов"></div>
+    <section id="recruitment" aria-label="Наём и расстановка отряда">
+      <div id="hand" aria-label="Призыв"></div>
+      <div id="field" aria-label="Ваша территория"></div>
+      <div id="contract">
+        <div class="legend" id="role"></div>
+        <h2>Ваш отряд</h2>
+        <p id="deck"></p>
+        <div class="funds"><span>Энергия</span><b id="energy"></b></div>
+        <div><span>Перепризывы</span><span id="redraw-cost"></span></div>
+        <div><span>Наём отряда</span><span id="hire-cost"></span></div>
+        <div><span>За фракции</span><span id="penalty"></span></div>
+        <div class="balance"><span>Жетоны Судьбы</span><b id="balance"></b></div>
+        <div id="composition"></div>
+        <p id="requirement" role="status"></p>
+        <p id="territory"></p>
+        <div id="muster-actions">
+          <button id="suggest">Автоподбор</button>
+          <button id="redraw">Перепризыв −1 ⚡</button>
+          <button id="fill" title="Расставить нанятый отряд автоматически">Расставить</button>
+          <button id="clear" title="Вернуть все карты в руку">Сбросить</button>
+          <button class="primary" id="fight">В бой <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="summary"></div>
+    </section>
+    <div id="sky" hidden>
+      <div class="forest" aria-label="Ваши Небеса">Небеса</div>
+      <div class="ash" aria-label="Небеса противника">Небеса</div>
+    </div>
+    <div id="guard-cells"></div>
+    <section id="guard-choice" class="tray" hidden aria-label="Выбор реакции">
+      <div id="threat" aria-live="polite"></div>
+      <h2>Ваша реакция</h2>
+      <div id="responses"></div>
+      <div id="refusal">
+        <button class="primary" id="decline">Пас</button>
+        <button id="quiet" title="Не предлагать эту реакцию, пока противник не завершит ход" hidden>Пас до конца хода</button>
+      </div>
+    </section>
+    <section id="clash" class="tray" hidden aria-label="Кости Судьбы">
+      <div id="attack" class="combatant">
+        <small></small><h2></h2>
+        <canvas width="512" height="344" role="img"></canvas>
+        <div class="blow"></div>
+      </div>
+      <div id="comparison" aria-live="polite">
+        <div id="mode"></div>
+        <div id="score"></div>
+        <div id="advantage"></div>
+      </div>
+      <div id="defense" class="combatant">
+        <small></small><h2></h2>
+        <canvas width="512" height="344" role="img"></canvas>
+        <div id="unopposed" hidden></div>
+        <div class="blow"></div>
+      </div>
+      <div id="decisions">
+        <button id="reroll" hidden>Перебросить <svg><use href="#fate"/></svg><span></span></button>
+        <button id="weaken" hidden></button>
+        <button id="accept" class="primary" hidden>Принять</button>
+        <span id="rolling"></span>
+      </div>
+    </section>
+    <div id="hint"><svg><use href="#mouse"/></svg><span></span></div>
+    <aside>
+      <div class="army enemy">
+        <div class="seal"><svg><use href="#horns"/></svg></div>
+        <div><small>Противник</small><h2 id="ash-deck"></h2><div id="enemy-count" class="roster"></div></div>
+        <span class="fate" title="Жетоны Судьбы противника"><svg><use href="#fate"/></svg><span id="ash-fate"></span></span>
+      </div>
+      <div id="history">
+        <button id="journal" title="Показать всю историю"><svg><use href="#book"/></svg>Журнал боя<span>›</span></button>
+        <ol id="events" aria-live="polite"></ol>
+      </div>
+      <div class="army">
+        <div class="seal"><img src="./mark.svg" alt=""></div>
+        <div><small>Ваш отряд</small><h2 id="forest-deck"></h2><div id="player-count" class="roster"></div></div>
+        <span class="fate" title="Ваши жетоны Судьбы"><svg><use href="#fate"/></svg><span id="forest-fate"></span></span>
+      </div>
+      <button class="primary" id="pass" disabled><span>Завершить ход</span><svg><use href="#arrow"/></svg></button>
+    </aside>
+  </main>
+  <dialog>
+    <button id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <img src="./mark.svg" alt="">
+    <h2 id="dialog-title"></h2>
+    <div id="content"></div>
+    <button class="primary" id="confirm"></button>
+  </dialog>
+  <div id="loading"><img src="./mark.svg" alt="">VELDT</div>
+</body>
+</html>
