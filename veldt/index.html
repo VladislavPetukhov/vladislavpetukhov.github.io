@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#07171b">
   <link rel="icon" href="./mark.svg">
   <title>Veldt — Битва в долине</title>
-  <script type="module" crossorigin src="./assets/index-D74tmfyC.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cjl40F0B.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/phaser-Du-C1W1R.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-By6Be5p-.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DFRL6qWJ.css">
 </head>
 <body>
   <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +30,19 @@
       <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
       <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></symbol>
       <symbol id="horns" viewBox="0 0 80 80"><path fill="currentColor" stroke="none" d="M10 3Q-2 28 21 40L13 37 18 50 28 58 32 70 40 76 48 70 52 58 62 50 67 37 59 40Q82 28 70 3 70 20 53 25L61 7 43 23 40 11 37 23 19 7 27 25Q10 20 10 3ZM22 38 37 44 36 51 28 48ZM58 38 43 44 44 51 52 48ZM40 51 44 61 40 68 36 61Z" fill-rule="evenodd"/></symbol>
+      <linearGradient id="metal" x2="0" y2="1">
+        <stop stop-color="#ffe0a2"/><stop offset=".18" stop-color="#b18a53"/><stop offset=".47" stop-color="#ffe8aa"/><stop offset=".72" stop-color="#977042"/><stop offset="1" stop-color="#edca8a"/>
+      </linearGradient>
+      <g id="gild">
+        <path d="M26 9H9V53L16 25 51 9H26ZM11 12l9 1-8 9ZM12 38Q23 14 75 13L55 17Q20 18 12 60Z"/>
+        <path d="M25 29 35 21 26 23 19 33Z"/>
+        <path d="M95 8 120 12 139 7 117 8ZM125 17 144 9 131 24Z"/>
+      </g>
+      <g id="frame">
+        <g fill="none" stroke="url(#metal)"><path stroke-width="2" d="M6 6H294V496H6Z"/><path opacity=".65" d="M11 33 35 11H265L289 33V469L265 491H35L11 469Z"/></g>
+        <g fill="url(#metal)" fill-rule="evenodd"><use href="#gild"/><use href="#gild" transform="translate(300) scale(-1 1)"/><use href="#gild" transform="translate(0 502) scale(1 -1)"/><use href="#gild" transform="translate(300 502) scale(-1)"/></g>
+        <path d="M150-9 165 7 150 27 135 7ZM150 486l9 9-9 9-9-9Z" fill="#102822" stroke="#f2cd86" stroke-width="2"/><path id="rarity-gem" d="M150-3 159 7 150 20 141 7Z"/><path d="M150-3 150 20 141 7Z" fill="#fff" opacity=".45"/>
+      </g>
     </defs>
   </svg>
   <div id="mist"></div>
@@ -46,12 +59,24 @@
       <button id="screen" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
     </nav>
     <section id="library" aria-label="Выбор колоды">
-      <div class="legend">Подготовка к битве</div>
+      <div class="legend" id="journey">Путь Долины</div>
+      <div id="progression" hidden>
+        <div>
+          <strong id="league"></strong><span id="rating"></span>
+          <progress id="rating-bar"></progress>
+          <div id="wallet"></div>
+        </div>
+        <button id="rewards">Шкала наград</button>
+        <button id="quests">Поручения</button>
+        <button id="shop">Бустеры</button>
+        <button id="boss" hidden>Вызов боссу</button>
+      </div>
       <header>
         <button id="switch-decks">Мои колоды</button>
-        <h1>Выберите колоду</h1>
+        <h1>Первая колода</h1>
         <button id="open-editor"><svg><use href="#book"/></svg>Редактор колод</button>
       </header>
+      <p id="library-help"></p>
       <div id="ready-decks">
         <div id="starters"></div>
       </div>
@@ -66,7 +91,7 @@
         <button id="leave-editor">← К колодам</button>
         <h1>Редактор колод</h1>
         <select id="copy-deck" aria-label="Скопировать готовую колоду">
-          <option value="">Скопировать колоду…</option>
+          <option value="">Чертежи колод…</option>
         </select>
       </header>
       <form id="filters" role="search">
@@ -78,17 +103,12 @@
         </select>
         <select id="card-faction" aria-label="Фракция"><option value="">Все фракции</option></select>
         <select id="card-cost" aria-label="Стоимость"><option value="">Стоимость</option></select>
-        <select id="card-rank" aria-label="Ранг">
-          <option value="">Все ранги</option>
-          <option value="regular">Рядовой</option>
-          <option value="leader">Лидер</option>
-        </select>
         <select id="card-rarity" aria-label="Редкость"><option value="">Все редкости</option></select>
         <select id="card-property" aria-label="Свойство"><option value="">Все свойства</option></select>
         <button type="button" id="clear-filters">Сбросить</button>
       </form>
       <div id="catalog-panel">
-        <h2>Каталог <span id="found" role="status"></span></h2>
+        <h2><label><input type="checkbox" id="owned-only"> Мои карты</label><span id="echoes"></span><span id="found" role="status"></span></h2>
         <div id="catalog"></div>
       </div>
       <div id="draft">
@@ -97,6 +117,7 @@
         <div id="deck-totals"></div>
         <div id="deck-list"></div>
         <div id="deck-message" role="status"></div>
+        <button id="craft-missing" hidden></button>
         <button class="primary" id="save-deck">Сохранить колоду</button>
       </div>
       <div id="card-info">
@@ -134,28 +155,14 @@
         <div id="portrait"></div>
         <div class="glimmer"></div>
         <div id="filigree">
-          <svg viewBox="0 0 300 502">
-            <defs>
-              <linearGradient id="metal" x2="0" y2="1">
-                <stop stop-color="#ffe0a2"/><stop offset=".18" stop-color="#b18a53"/><stop offset=".47" stop-color="#ffe8aa"/><stop offset=".72" stop-color="#977042"/><stop offset="1" stop-color="#edca8a"/>
-              </linearGradient>
-              <g id="gild">
-                <path d="M26 9H9V53L16 25 51 9H26ZM11 12l9 1-8 9ZM12 38Q23 14 75 13L55 17Q20 18 12 60Z"/>
-                <path d="M25 29 35 21 26 23 19 33Z"/>
-                <path d="M95 8 120 12 139 7 117 8ZM125 17 144 9 131 24Z"/>
-              </g>
-            </defs>
-            <g fill="none" stroke="url(#metal)"><path stroke-width="2" d="M6 6H294V496H6Z"/><path opacity=".65" d="M11 33 35 11H265L289 33V469L265 491H35L11 469Z"/></g>
-            <g fill="url(#metal)" fill-rule="evenodd"><use href="#gild"/><use href="#gild" transform="translate(300) scale(-1 1)"/><use href="#gild" transform="translate(0 502) scale(1 -1)"/><use href="#gild" transform="translate(300 502) scale(-1)"/></g>
-            <path d="M150-9 165 7 150 27 135 7ZM150 486l9 9-9 9-9-9Z" fill="#102822" stroke="#f2cd86" stroke-width="2"/><path d="M150-3 159 7 150 20 141 7Z" fill="currentColor"/><path d="M150-3 150 20 141 7Z" fill="#fff" opacity=".45"/>
-          </svg>
+          <svg viewBox="0 0 300 502"><use href="#frame"/></svg>
         </div>
         <div id="bio">
           <h1 id="hero"></h1>
           <div class="legend" id="faction"></div>
           <div class="values">
             <div><svg><use href="#sword"/></svg><b id="power"></b><small>Урон</small></div>
-            <div><svg><use href="#life"/></svg><b id="health"></b><small>Здоровье</small></div>
+            <div><svg><use href="#life"/></svg><b id="health"></b><span id="full-health" title="Исходное здоровье"></span><small>Здоровье</small></div>
             <div><svg><use href="#step"/></svg><b id="speed"></b><small>Движение</small></div>
           </div>
           <div class="flourish"><i></i></div>
