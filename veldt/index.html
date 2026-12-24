@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#07171b">
   <link rel="icon" href="./mark.svg">
   <title>Veldt — Битва в долине</title>
-  <script type="module" crossorigin src="./assets/index-Cjl40F0B.js"></script>
+  <script type="module" crossorigin src="./assets/index-9O5GkZma.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/phaser-Du-C1W1R.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DFRL6qWJ.css">
+  <link rel="stylesheet" crossorigin href="./assets/index--wmYt9SJ.css">
 </head>
 <body>
   <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -58,8 +58,32 @@
       <button id="restart" title="Начать заново" aria-label="Начать заново"><svg><use href="#reset"/></svg></button>
       <button id="screen" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
     </nav>
+    <section id="menu" aria-label="Выбор режима">
+      <div class="legend">Битва в долине</div>
+      <h1>Выберите режим</h1>
+      <div id="modes">
+        <button id="campaign">
+          <strong>Кампания</strong>
+          <span class="idea">Получите стартовую колоду, выполняйте поручения, побеждайте стражей лиг и пополняйте коллекцию.</span>
+          <span class="core" id="campaign-progress"></span>
+        </button>
+        <button id="skirmish">
+          <strong>Сражение</strong>
+          <span class="idea">Возьмите стартовую или мета-колоду либо соберите свою из всех карт. Противника тоже выбираете вы.</span>
+          <span class="core">Все карты открыты</span>
+        </button>
+      </div>
+    </section>
     <section id="library" aria-label="Выбор колоды">
-      <div class="legend" id="journey">Путь Долины</div>
+      <div id="mode-bar">
+        <button id="leave-mode">← Режимы</button>
+        <div class="legend" id="journey"></div>
+      </div>
+      <div id="matchup" hidden>
+        <button id="forest-choice"></button>
+        <button class="primary" id="start-skirmish">К бою</button>
+        <button id="ash-choice" class="enemy"></button>
+      </div>
       <div id="progression" hidden>
         <div>
           <strong id="league"></strong><span id="rating"></span>
@@ -114,7 +138,7 @@
       <div id="draft">
         <input id="deck-name" maxlength="40" aria-label="Название колоды" placeholder="Название колоды" autocomplete="off">
         <h2>В колоде <span id="deck-count"></span></h2>
-        <div id="deck-totals"></div>
+        <div id="deck-totals"><span id="deck-composition"></span><span id="deck-price" title="Сколько Отголосков стоит создать все карты колоды"></span></div>
         <div id="deck-list"></div>
         <div id="deck-message" role="status"></div>
         <button id="craft-missing" hidden></button>
@@ -125,22 +149,27 @@
         <div></div>
         <small></small>
       </div>
+      <div id="card-glimpse" aria-hidden="true" hidden></div>
     </section>
     <section id="initiative" aria-label="Право первого удара">
       <div class="legend">Подготовка к битве</div>
       <h1>Право первого удара</h1>
       <div class="contest">
-        <div class="champion">
+        <div class="champion" id="forest-champion">
           <div class="champion-art"></div>
-          <small>Бирюзовые карты</small><h2>Вы</h2>
+          <small>Бирюзовые карты</small><h2>Вы</h2><p class="champion-name" title="Самая сильная карта колоды"></p>
           <div class="die"><canvas id="forest-die" width="512" height="344"></canvas></div>
         </div>
         <strong id="versus">VS</strong>
-        <div class="champion enemy">
+        <div class="champion enemy" id="ash-champion">
           <div class="champion-art"></div>
-          <small>Красные карты</small><h2>Противник</h2>
+          <small>Красные карты</small><h2>Противник</h2><p class="champion-name" title="Самая сильная карта колоды"></p>
           <div class="die"><canvas id="ash-die" width="512" height="344"></canvas></div>
         </div>
+      </div>
+      <div class="rivals">
+        <div id="forest-rival"></div>
+        <div id="ash-rival"></div>
       </div>
       <p id="initiative-message" aria-live="polite"></p>
       <div id="initiative-actions">
@@ -175,7 +204,7 @@
     </section>
     <section id="actions" hidden aria-label="Действия существа">
       <button id="cast"><svg><use href="#ability"/></svg><strong></strong><small></small></button>
-      <button id="concentrate"><svg><use href="#charge"/></svg><strong>Концентрация</strong><small></small></button>
+      <button id="concentrate"><svg><use href="#charge"/></svg><strong>Сосредоточение</strong><small></small></button>
       <button id="react"><svg><use href="#ability"/></svg><strong></strong><small></small></button>
     </section>
     <div id="arena" role="application" aria-label="Поле боя, пять столбцов и шесть рядов"></div>
@@ -186,10 +215,12 @@
         <div class="legend" id="role"></div>
         <h2>Ваш отряд</h2>
         <p id="deck"></p>
+        <p id="deck-origin"></p>
         <div class="funds"><span>Энергия</span><b id="energy"></b></div>
         <div><span>Перепризывы</span><span id="redraw-cost"></span></div>
         <div><span>Наём отряда</span><span id="hire-cost"></span></div>
         <div><span>За фракции</span><span id="penalty"></span></div>
+        <div><span>Остаток энергии</span><span id="remaining"></span></div>
         <div class="balance"><span>Жетоны Судьбы</span><b id="balance"></b></div>
         <div id="composition"></div>
         <p id="requirement" role="status"></p>
@@ -235,8 +266,8 @@
         <div id="unopposed" hidden></div>
         <div class="blow"></div>
       </div>
+      <div id="raises" hidden></div>
       <div id="decisions">
-        <button id="reroll" hidden>Перебросить <svg><use href="#fate"/></svg><span></span></button>
         <button id="weaken" hidden></button>
         <button id="accept" class="primary" hidden>Принять</button>
         <span id="rolling"></span>
@@ -246,7 +277,7 @@
     <aside>
       <div class="army enemy">
         <div class="seal"><svg><use href="#horns"/></svg></div>
-        <div><small>Противник</small><h2 id="ash-deck"></h2><div id="enemy-count" class="roster"></div></div>
+        <div><small>Противник</small><h2 id="ash-deck"></h2><div id="ash-origin"></div><div id="enemy-count" class="roster"></div></div>
         <span class="fate" title="Жетоны Судьбы противника"><svg><use href="#fate"/></svg><span id="ash-fate"></span></span>
       </div>
       <div id="history">
@@ -255,7 +286,7 @@
       </div>
       <div class="army">
         <div class="seal"><img src="./mark.svg" alt=""></div>
-        <div><small>Ваш отряд</small><h2 id="forest-deck"></h2><div id="player-count" class="roster"></div></div>
+        <div><small>Ваш отряд</small><h2 id="forest-deck"></h2><div id="forest-origin"></div><div id="player-count" class="roster"></div></div>
         <span class="fate" title="Ваши жетоны Судьбы"><svg><use href="#fate"/></svg><span id="forest-fate"></span></span>
       </div>
       <button class="primary" id="pass" disabled><span>Завершить ход</span><svg><use href="#arrow"/></svg></button>
